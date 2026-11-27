@@ -43,6 +43,8 @@ override_dh_auto_install:
 	mv $(BUILD_ROOT)/debian/openlitespeed/usr/local/lsws/modules/mod_security.so $(BUILD_ROOT)/debian/ols-modsecurity/usr/local/lsws/modules/
 	# Have Default PHP be 83 and have admin panel run php 83 with 83 modules
 	sed -i -e 's:fcgi-bin/lsphp:lsphp83/bin/lsphp:g' $(BUILD_ROOT)/debian/openlitespeed/usr/local/lsws/conf/httpd_config.conf
+	# Use the runtime UDS path; the installer otherwise embeds the staging SERVERROOT.
+	sed -i -E -e 's|^[[:space:]]*address[[:space:]]+uds://.*/lsphp\.sock[[:space:]]*$$|address uds:///usr/local/lsws/extapp-sock/lsphp/sock|' $(BUILD_ROOT)/debian/openlitespeed/usr/local/lsws/conf/httpd_config.conf
 	sed -i -e 's|extension_dir = ./|extension_dir = /usr/local/lsws/lsphp83/lib/php/20230831|g' $(BUILD_ROOT)/debian/openlitespeed/usr/local/lsws/admin/conf/php.ini
 	# Fix admpass.sh for 24.04
 	sed -i -e 's|admin_php|admin_php -c /usr/local/lsws/admin/conf/php.ini|g' $(BUILD_ROOT)/debian/openlitespeed/usr/local/lsws/admin/misc/admpass.sh
