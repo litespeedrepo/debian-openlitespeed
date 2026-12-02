@@ -45,9 +45,11 @@ DIR_OWN=$WS_USER:$WS_GROUP
 CONF_OWN=$WS_USER:$WS_GROUP
 LOGDIR_OWN="root:$WS_GROUP"
 
-grep "^lsadm:" /etc/passwd 1>/dev/null 2>&1
-if [ $? -eq 0 ]; then
+if getent passwd lsadm > /dev/null ; then
     CONF_OWN="lsadm:lsadm"
+else
+    echo "[ERROR] User lsadm, which owns the OpenLiteSpeed configuration, does not exist." >&2
+    exit 1
 fi
 
 SDIR_OWN="root:root"

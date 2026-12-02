@@ -13,6 +13,11 @@ lsadm_gid=`grep ^lsadm: /etc/group | awk -F : '{ print $3; }'` >/dev/null 2>&1
 
 getent passwd lsadm > /dev/null || useradd -g $lsadm_gid -d / -r -s /sbin/nologin -c "lsadm" lsadm >/dev/null 2>&1
 
+if ! getent passwd lsadm > /dev/null ; then
+    echo "[ERROR] Cannot create user lsadm, which owns the OpenLiteSpeed configuration." >&2
+    exit 1
+fi
+
 grep -q nobody: "/etc/group"
 
 if  [ $? != 0 ] ; then
