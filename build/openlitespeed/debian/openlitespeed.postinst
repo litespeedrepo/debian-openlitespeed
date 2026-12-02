@@ -82,7 +82,10 @@ chgrp $WS_GROUP "$LSWS_HOME/admin/tmp" >/dev/null 2>&1
 chown  "$CONF_OWN" "$LSWS_HOME/admin/tmp/sess_*" 1>/dev/null 2>&1
 chown  "$DIR_OWN" "$LSWS_HOME/cachedata" >/dev/null 2>&1
 
-chown  "$DIR_OWN" "$LSWS_HOME/tmp/ocspcache" >/dev/null 2>&1
+# The server sets the owner and mode of an existing tmp/ocspcache at start.
+if mkdir -m 0700 "$LSWS_HOME/tmp/ocspcache" >/dev/null 2>&1 ; then
+    chown -h "$DIR_OWN" "$LSWS_HOME/tmp/ocspcache" >/dev/null 2>&1
+fi
 
 chown "$SDIR_OWN" "$LSWS_HOME/fcgi-bin/lsphp" >/dev/null 2>&1
 chmod "$EXEC_MOD" "$LSWS_HOME/fcgi-bin/lsphp" >/dev/null 2>&1
