@@ -43,6 +43,7 @@ if [[ "$1" == 'upgrade' ]]; then
     '/usr/local/lsws/admin/conf/jcryption_keypair' \
     '/usr/local/lsws/admin/conf/webadmin.crt' \
     '/usr/local/lsws/admin/conf/webadmin.key' \
+    '/usr/local/lsws/admin/cgid/conf/root_exec_allow.conf' \
     '/usr/local/lsws/Example/cgi-bin/helloworld' \
     '/usr/local/lsws/Example/html/error404.html' \
     '/usr/local/lsws/Example/html/.htaccess' \
