@@ -52,6 +52,11 @@ else
     exit 1
 fi
 
+# An unknown workerUser stops the server from starting.
+if ! getent passwd lswrkr > /dev/null ; then
+    sed -i -e 's/^\(workerUser[[:space:]]\+lswrkr\)/#\1/' "$LSWS_HOME/conf/httpd_config.conf" >/dev/null 2>&1
+fi
+
 SDIR_OWN="root:root"
 
 chown "$SDIR_OWN" "$LSWS_HOME" >/dev/null 2>&1
