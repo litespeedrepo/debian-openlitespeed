@@ -38,6 +38,7 @@ if [[ "$1" == 'upgrade' ]]; then
   FILES_TO_IGNORE=( \
     '/usr/local/lsws/conf/httpd_config.conf' \
     '/usr/local/lsws/conf/mime.properties' \
+    '/usr/local/lsws/conf/worker_vault.conf' \
     '/usr/local/lsws/conf/vhosts/Example/htgroup' \
     '/usr/local/lsws/conf/vhosts/Example/htpasswd' \
     '/usr/local/lsws/conf/vhosts/Example/vhconf.conf' \
