@@ -29,6 +29,8 @@ override_dh_auto_install:
 	touch $(BUILD_ROOT)/debian/openlitespeed/usr/local/lsws/adminpasswd 
 	touch $(BUILD_ROOT)/debian/openlitespeed/usr/local/lsws/admin/conf/htpasswd	
 	./install.sh $(BUILD_ROOT)/debian/openlitespeed/usr/local/lsws	
+	# install.sh comments out workerUser when the build cannot create lswrkr; preinst creates it
+	sed -i -e 's/^#workerUser /workerUser /' $(BUILD_ROOT)/debian/openlitespeed/usr/local/lsws/conf/httpd_config.conf
 	# tmp/ocspcache is created by postinst and the server, not shipped
 	rm -rf $(BUILD_ROOT)/debian/openlitespeed/usr/local/lsws/tmp/ocspcache
 	# Move the modules to correct path/package

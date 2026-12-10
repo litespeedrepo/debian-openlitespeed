@@ -26,10 +26,19 @@ else
     usermod -G lsadm,nobody lsadm >/dev/null 2>&1
 fi
 
+# Dedicated account for "workerUser lswrkr"; workers keep the groups of "user".
+getent group lswrkr > /dev/null || groupadd -r lswrkr >/dev/null 2>&1
+getent passwd lswrkr > /dev/null || useradd -g lswrkr -d / -r -M -s /sbin/nologin -c "lswrkr" lswrkr >/dev/null 2>&1
+
+if ! getent passwd lswrkr > /dev/null ; then
+    echo "[WARNING] Cannot create user lswrkr; workers will run as the server user." >&2
+fi
+
 if [[ "$1" == 'upgrade' ]]; then
   FILES_TO_IGNORE=( \
     '/usr/local/lsws/conf/httpd_config.conf' \
     '/usr/local/lsws/conf/mime.properties' \
+    '/usr/local/lsws/conf/worker_vault.conf' \
     '/usr/local/lsws/conf/vhosts/Example/htgroup' \
     '/usr/local/lsws/conf/vhosts/Example/htpasswd' \
     '/usr/local/lsws/conf/vhosts/Example/vhconf.conf' \
