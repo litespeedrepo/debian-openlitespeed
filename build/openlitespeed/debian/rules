@@ -22,13 +22,16 @@ override_dh_auto_install:
 	sed -i -e 's:OPENLSWS_ADMINSSL=yes:OPENLSWS_ADMINSSL=no:g' install.sh
 	sed -i -e 's:ln -sf "$$LSWS_HOME/fcgi-bin/lsphp5" "$$LSWS_HOME/fcgi-bin/lsphp":cd $$LSWS_HOME/fcgi-bin/; ln -sf lsphp5 ./lsphp; cd -:g' _in.sh
 	sed -i -e 's:mkdir $$SERVERROOT:mkdir -p $$SERVERROOT:g' install.sh
+	perl -0pi -e 's/create_lsadm\(\)\n\{\n/create_lsadm()\n{\n    [ "\$$OLS_DEB_BUILD" = "1" ] && return 0\n/' functions.sh
+	perl -0pi -e 's/create_lswrkr\(\)\n\{\n/create_lswrkr()\n{\n    [ "\$$OLS_DEB_BUILD" = "1" ] && return 0\n/' functions.sh
+	sed -i -e 's|        if id lsadm .*; then|        if [ "$$OLS_DEB_BUILD" = "1" ]; then\n            CONF_OWN="root:root"\n        elif id lsadm 1>/dev/null 2>\&1; then|g' functions.sh
 	#sed -i -e 's:./_in.sh:./openlitespeed/_in.sh:g' openlitespeed/install.sh
 	#sed -i -e 's:cp bin:cp openlitespeed/bin:g' openlitespeed/install.sh
 	sed -i -e 's|s:%LSWS_CTRL%:$$LSWS_HOME/bin/lswsctrl:|s:%LSWS_CTRL%:/usr/local/lsws/bin/lswsctrl:|g' functions.sh
 	mkdir -p $(BUILD_ROOT)/debian/openlitespeed/usr/local/lsws/admin/conf/
 	touch $(BUILD_ROOT)/debian/openlitespeed/usr/local/lsws/adminpasswd 
 	touch $(BUILD_ROOT)/debian/openlitespeed/usr/local/lsws/admin/conf/htpasswd	
-	./install.sh $(BUILD_ROOT)/debian/openlitespeed/usr/local/lsws	
+	OLS_DEB_BUILD=1 ./install.sh $(BUILD_ROOT)/debian/openlitespeed/usr/local/lsws
 	# install.sh comments out workerUser when the build cannot create lswrkr; preinst creates it
 	sed -i -e 's/^#workerUser /workerUser /' $(BUILD_ROOT)/debian/openlitespeed/usr/local/lsws/conf/httpd_config.conf
 	# tmp/ocspcache is created by postinst and the server, not shipped
